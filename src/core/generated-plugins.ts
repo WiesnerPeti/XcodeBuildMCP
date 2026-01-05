@@ -103,6 +103,45 @@ export const WORKFLOW_LOADERS = {
       test_macos: tool_10,
     };
   },
+  'macos-ui-testing': async () => {
+    const { workflow } = await import('../mcp/tools/macos-ui-testing/index.js');
+    const tool_0 = await import('../mcp/tools/macos-ui-testing/activate_macos.js').then(
+      (m) => m.default,
+    );
+    const tool_1 = await import('../mcp/tools/macos-ui-testing/describe_macos_ui.js').then(
+      (m) => m.default,
+    );
+    const tool_2 = await import('../mcp/tools/macos-ui-testing/key_macos.js').then(
+      (m) => m.default,
+    );
+    const tool_3 = await import('../mcp/tools/macos-ui-testing/list_macos_windows.js').then(
+      (m) => m.default,
+    );
+    const tool_4 = await import('../mcp/tools/macos-ui-testing/screenshot_macos.js').then(
+      (m) => m.default,
+    );
+    const tool_5 = await import('../mcp/tools/macos-ui-testing/swipe_macos.js').then(
+      (m) => m.default,
+    );
+    const tool_6 = await import('../mcp/tools/macos-ui-testing/tap_macos.js').then(
+      (m) => m.default,
+    );
+    const tool_7 = await import('../mcp/tools/macos-ui-testing/type_macos.js').then(
+      (m) => m.default,
+    );
+
+    return {
+      workflow,
+      activate_macos: tool_0,
+      describe_macos_ui: tool_1,
+      key_macos: tool_2,
+      list_macos_windows: tool_3,
+      screenshot_macos: tool_4,
+      swipe_macos: tool_5,
+      tap_macos: tool_6,
+      type_macos: tool_7,
+    };
+  },
   'project-discovery': async () => {
     const { workflow } = await import('../mcp/tools/project-discovery/index.js');
     const tool_0 = await import('../mcp/tools/project-discovery/discover_projs.js').then(
@@ -352,6 +391,11 @@ export const WORKFLOW_METADATA = {
     name: 'macOS Development',
     description:
       'Complete macOS development workflow for both .xcodeproj and .xcworkspace files. Build, test, deploy, and manage macOS applications.',
+  },
+  'macos-ui-testing': {
+    name: 'macOS UI Testing & Automation',
+    description:
+      'UI automation and accessibility testing tools for macOS applications (Mac Catalyst and iOS apps on Apple Silicon). Perform taps, interactions, and UI analysis for automated testing workflows.',
   },
   'project-discovery': {
     name: 'Project Discovery',

@@ -107,6 +107,22 @@ export class AxeError extends XcodeBuildMCPError {
   }
 }
 
+/**
+ * Error thrown for maxe-specific errors (macOS UI automation)
+ */
+export class MaxeError extends XcodeBuildMCPError {
+  constructor(
+    message: string,
+    public command?: string, // The maxe command that failed
+    public maxeOutput?: string, // Output from maxe
+    public bundleId?: string,
+  ) {
+    super(message);
+    this.name = 'MaxeError';
+    Object.setPrototypeOf(this, MaxeError.prototype);
+  }
+}
+
 // Helper to create a standard error response
 export function createErrorResponse(message: string, details?: string): ToolResponse {
   const detailText = details ? `\nDetails: ${details}` : '';
